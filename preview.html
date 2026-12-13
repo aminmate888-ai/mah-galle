@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فروشگاه اینترنتی مهگل</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+:root{
+ --bg:#0b0914;--panel:#171326;--panel2:#211a35;
+ --pink:#ff78c6;--purple:#a17aff;--blue:#77d9ff;
+ --text:#fff;--muted:#aaa2bd;--line:#342746;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:
+ radial-gradient(ellipse at 10% 5%,#702a6555,transparent 35%),
+ radial-gradient(ellipse at 90% 30%,#302c7555,transparent 35%),
+ var(--bg);
+ color:var(--text);font-family:Vazirmatn,sans-serif;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{
+ position:sticky;top:0;z-index:10;
+ background:#0b0914ed;backdrop-filter:blur(20px);
+ border-bottom:1px solid var(--line)
+}
+.nav{
+ max-width:1200px;margin:auto;padding:14px 20px;
+ display:flex;align-items:center;justify-content:space-between;gap:15px
+}
+.logo{font-size:25px;font-weight:800;color:var(--pink)}
+.logo span{color:white;font-size:13px;display:block}
+nav{display:flex;gap:5px;flex-wrap:wrap}
+nav button,.ghost{
+ background:transparent;border:0;color:var(--muted);
+ padding:10px 12px;border-radius:12px
+}
+nav button.active,nav button:hover{background:#ffffff12;color:white}
+.primary{
+ border:0;border-radius:12px;padding:12px 19px;
+ color:white;font-weight:700;
+ background:linear-gradient(110deg,var(--pink),var(--purple));
+ box-shadow:0 6px 25px #c34ba944
+}
+.primary:hover{filter:brightness(1.13)}
+main{max-width:1200px;margin:auto;padding:25px 20px 70px}
+.page{display:none}.page.active{display:block}
+.hero{
+ min-height:390px;padding:45px;border-radius:30px;
+ border:1px solid #ffffff20;
+ background:
+ linear-gradient(100deg,#160f2be8,#351b3de0),
+ url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1400') center/cover;
+ display:flex;align-items:center;overflow:hidden;
+ box-shadow:0 20px 70px #0007
+}
+.hero-content{max-width:650px}
+.eyebrow{color:var(--pink);font-weight:700}
+.hero h1{font-size:clamp(35px,5vw,58px);line-height:1.4;margin:13px 0}
+.hero p{color:#ded1e6;line-height:2}
+.hero .glow{color:var(--pink);text-shadow:0 0 25px #f36acb}
+.search{
+ display:flex;gap:9px;margin-top:24px;max-width:550px
+}
+.search input{
+ flex:1;min-width:0;background:#100d1c;
+ color:white;border:1px solid #ffffff28;
+ padding:13px;border-radius:12px;outline:none
+}
+.section-head{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;margin:35px 0 18px
+}
+.section-head h2{margin:0;font-size:23px}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.category{
+ background:linear-gradient(145deg,#211931,#151222);
+ border:1px solid var(--line);border-radius:18px;
+ color:white;padding:20px 8px;transition:.2s
+}
+.category:hover{transform:translateY(-5px);border-color:var(--pink)}
+.category span{display:block;font-size:30px;margin-bottom:8px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.product{
+ background:linear-gradient(145deg,#211a32,#141120);
+ border:1px solid var(--line);border-radius:19px;
+ overflow:hidden;transition:.25s
+}
+.product:hover{transform:translateY(-5px);border-color:var(--pink)}
+.product img{width:100%;height:190px;object-fit:cover;background:#211a32}
+.info{padding:14px}
+.info h3{margin:7px 0}
+.price{color:var(--pink);font-size:18px;font-weight:800}
+.actions{display:flex;justify-content:space-between;align-items:center;margin-top:13px}
+.heart{background:#ffffff12;border:0;color:white;border-radius:10px;padding:8px 12px}
+.heart.saved{color:#ff78c6}
+.muted{color:var(--muted);font-size:13px;line-height:2}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.filters input,.filters select,.field input,.field textarea{
+ background:var(--panel);color:white;border:1px solid var(--line);
+ border-radius:12px;padding:12px;width:100%;outline:none
+}
+.filters input{max-width:280px}
+.filters select{width:auto}
+.empty{
+ border:1px dashed #654a7a;background:#171326aa;
+ border-radius:20px;padding:45px 20px;text-align:center;color:var(--muted)
+}
+.empty .symbol{font-size:40px;margin-bottom:12px}
+.card{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:20px;padding:25px;max-width:650px
+}
+.field{margin:15px 0}
+.field label{display:block;margin-bottom:8px}
+.field input{display:block}
+.chat-box{
+ background:#171326;border:1px solid var(--line);
+ border-radius:20px;max-width:750px;overflow:hidden
+}
+.chat-title{padding:17px;border-bottom:1px solid var(--line)}
+.messages{height:300px;padding:15px;overflow:auto}
+.message{
+ background:#302044;border-radius:14px;padding:10px 14px;
+ margin:8px 0;max-width:85%;width:fit-content
+}
+.message.mine{margin-right:auto;background:#573b77}
+.chat-send{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.chat-send input{
+ flex:1;min-width:0;background:#0e0b19;color:white;
+ border:1px solid var(--line);border-radius:12px;padding:12px
+}
+footer{text-align:center;padding:30px;border-top:1px solid var(--line);color:var(--muted)}
+.toast{
+ position:fixed;bottom:20px;left:20px;z-index:30;
+ background:#302044;padding:13px 20px;border-radius:12px;display:none
+}
+@media(max-width:850px){
+ .products{grid-template-columns:repeat(2,1fr)}
+ .categories{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:550px){
+ .nav{align-items:flex-start;flex-direction:column}
+ nav{width:100%;overflow:auto}
+ main{padding:16px 12px}
+ .hero{padding:25px 18px;min-height:360px}
+ .products{gap:10px}
+ .product img{height:140px}
+ .info{padding:10px}
+ .categories{gap:8px}
+ .category{padding:14px 5px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="nav">
+ <div class="logo">مهگل <span>ONLINE STORE</span></div>
+ <nav>
+  <button class="active" data-page="home">خانه</button>
+  <button data-page="shop">فروشگاه</button>
+  <button data-page="favorites">علاقه‌مندی‌ها</button>
+  <button data-page="account">حساب من</button>
+  <button data-page="chat">چت آزاد</button>
+  <button data-page="about">درباره ما</button>
+ </nav>
+</div>
+</header>
+
+<main>
+
+<section class="page active" id="home">
+ <div class="hero">
+  <div class="hero-content">
+   <div class="eyebrow">به دنیای مهگل خوش آمدید ✨</div>
+   <h1>خریدی متفاوت،<br><span class="glow">انتخابی خاص</span></h1>
+   <p>به فروشگاه اینترنتی مهگل خوش آمدی. محصولات مورد علاقه‌ات را در محیطی زیبا پیدا کن.</p>
+   <div class="search">
+    <input id="homeSearch" placeholder="دنبال چه محصولی هستی؟">
+    <button class="primary" onclick="searchHome()">جست‌وجو</button>
+   </div>
+  </div>
+ </div>
+
+ <div class="section-head"><h2>دسته‌بندی‌ها</h2></div>
+ <div class="categories">
+  <button class="category" onclick="openCategory('دیجیتال')"><span>📱</span>دیجیتال</button>
+  <button class="category" onclick="openCategory('مد و پوشاک')"><span>👗</span>مد و پوشاک</button>
+  <button class="category" onclick="openCategory('زیبایی')"><span>💄</span>زیبایی</button>
+  <button class="category" onclick="openCategory('خانه')"><span>🏠</span>خانه</button>
+  <button class="category" onclick="openCategory('ورزشی')"><span>⚽</span>ورزشی</button>
+  <button class="category" onclick="openCategory('سایر')"><span>✨</span>سایر</button>
+ </div>
+
+ <div class="section-head"><h2>محصولات فروشگاه</h2></div>
+ <div class="products" id="homeProducts"></div>
+</section>
+
+<section class="page" id="shop">
+ <div class="section-head"><h2>فروشگاه مهگل</h2></div>
+ <div class="filters">
+  <input id="shopSearch" placeholder="جست‌وجوی محصول..." oninput="renderShop()">
+  <select id="shopCategory" onchange="renderShop()">
+   <option value="">همه دسته‌ها</option>
+   <option>دیجیتال</option><option>مد و پوشاک</option>
+   <option>زیبایی</option><option>خانه</option>
+   <option>ورزشی</option><option>سایر</option>
+  </select>
+ </div>
+ <div class="products" id="shopProducts"></div>
+</section>
+
+<section class="page" id="favorites">
+ <div class="section-head"><h2>علاقه‌مندی‌های من ♡</h2></div>
+ <div class="products" id="favoriteProducts"></div>
+</section>
+
+<section class="page" id="account">
+ <div class="section-head"><h2>حساب کاربری مهگل</h2></div>
+ <div class="card">
+  <p class="muted">برای ساخت حساب، اطلاعات تماس خود را وارد کن.</p>
+  <form id="accountForm">
+   <div class="field">
+    <label>نام</label>
+    <input id="userName" required maxlength="60" placeholder="نام شما">
+   </div>
+   <div class="field">
+    <label>ایمیل</label>
+    <input id="userEmail" type="email" required placeholder="example@email.com">
+   </div>
+   <div class="field">
+    <label>شماره تلفن</label>
+    <input id="userPhone" type="tel" required placeholder="شماره تماس">
+   </div>
+   <button class="primary">ثبت اطلاعات</button>
+  </form>
+  <p class="muted" id="accountStatus"></p>
+ </div>
+</section>
+
+<section class="page" id="chat">
+ <div class="section-head"><h2>گفت‌وگوی آزاد مهگل</h2></div>
+ <p class="muted">پیام خود را بنویس و در این گفت‌وگوی نمایشی مشاهده کن.</p>
+ <div class="chat-box">
+  <div class="chat-title">💬 چت مهگل</div>
+  <div class="messages" id="messages">
+   <div class="message">به گفت‌وگوی مهگل خوش آمدی 🌸</div>
+  </div>
+  <form class="chat-send" id="chatForm">
+   <input id="chatInput" maxlength="500" placeholder="پیامت را بنویس..." required>
+   <button class="primary">ارسال</button>
+  </form>
+ </div>
+ <p class="muted">این چت فعلاً فقط در همین مرورگر نمایش داده می‌شود و گفت‌وگوی زنده میان کاربران نیست.</p>
+</section>
+
+<section class="page" id="about">
+ <div class="card">
+  <h2 class="glow">فروشگاه اینترنتی مهگل</h2>
+  <p class="muted">مهگل فضایی برای تجربه خریدی ساده، زیبا و متفاوت است.</p>
+  <p class="muted">از انتخاب شما سپاسگزاریم ♡</p>
+ </div>
+</section>
+
+<section class="page" id="admin">
+ <div class="section-head"><h2>مدیریت محصولات</h2></div>
+ <div class="card">
+  <p class="muted">این بخش برای واردکردن محصولات فروشگاه در همین مرورگر است.</p>
+  <form id="productForm">
+   <div class="field"><label>نام محصول</label><input id="newName" required maxlength="70"></div>
+   <div class="field"><label>قیمت به تومان</label><input id="newPrice" type="number" min="1" required></div>
+   <div class="field"><label>دسته‌بندی</label>
+    <select id="newCategory" required>
+     <option value="">انتخاب دسته</option>
+     <option>دیجیتال</option><option>مد و پوشاک</option>
+     <option>زیبایی</option><option>خانه</option>
+     <option>ورزشی</option><option>سایر</option>
+    </select>
+   </div>
+   <div class="field"><label>آدرس تصویر</label><input id="newImage" type="url" placeholder="https://..."></div>
+   <button class="primary">افزودن محصول</button>
+  </form>
+  <p class="muted">محصولات اضافه‌شده در این مرورگر ذخیره می‌شوند؛ این پنل هنوز محافظت مدیریتی ندارد.</p>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ فروشگاه اینترنتی مهگل © 2026
+ <p>خریدی متفاوت، انتخابی خاص ♡</p>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE="mahgol_products_v1";
+let products=JSON.parse(localStorage.getItem(STORAGE)||"[]");
+let favorites=JSON.parse(localStorage.getItem("mahgol_favorites")||"[]");
+
+function save(){
+ localStorage.setItem(STORAGE,JSON.stringify(products));
+ localStorage.setItem("mahgol_favorites",JSON.stringify(favorites));
+}
+function safe(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+function money(n){return Number(n).toLocaleString("fa-IR")+" تومان"}
+function notify(s){
+ const t=document.getElementById("toast");
+ t.textContent=s;t.style.display="block";
+ setTimeout(()=>t.style.display="none",2200);
+}
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ window.scrollTo({top:0,behavior:"smooth"});
+ renderAll();
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+
+function card(p){
+ const saved=favorites.includes(p.id);
+ return `<article class="product">
+ <img src="${safe(p.image||"")}" alt="${safe(p.name)}" onerror="this.style.opacity='.15'">
+ <div class="info">
+ <span class="muted">${safe(p.category)}</span>
+ <h3>${safe(p.name)}</h3>
+ <div class="actions">
+ <span class="price">${money(p.price)}</span>
+ <button class="heart ${saved?"saved":""}" onclick="toggleFavorite(${p.id})">${saved?"♥":"♡"}</button>
+ </div></div></article>`;
+}
+function renderShop(){
+ const q=document.getElementById("shopSearch").value.trim().toLowerCase();
+ const c=document.getElementById("shopCategory").value;
+ const list=products.filter(p=>p.name.toLowerCase().includes(q)&&(!c||p.category===c));
+ document.getElementById("shopProducts").innerHTML=list.length?
+ list.map(card).join(""):'<div class="empty">🌸<br>هنوز محصولی در این دسته وجود ندارد.</div>';
+}
+function renderAll(){
+ document.getElementById("homeProducts").innerHTML=products.length?
+ products.slice(0,4).map(card).join(""):'<div class="empty"><div class="symbol">🌸</div>به‌زودی محصولات مهگل اینجا قرار می‌گیرند.</div>';
+ renderShop();
+ const fav=products.filter(p=>favorites.includes(p.id));
+ document.getElementById("favoriteProducts").innerHTML=fav.length?
+ fav.map(card).join(""):'<div class="empty">هنوز محصولی به علاقه‌مندی‌ها اضافه نکرده‌ای.</div>';
+}
+function toggleFavorite(id){
+ favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+ save();renderAll();
+}
+function openCategory(c){
+ showPage("shop");
+ document.getElementById("shopCategory").value=c;
+ renderShop();
+}
+function searchHome(){
+ showPage("shop");
+ document.getElementById("shopSearch").value=document.getElementById("homeSearch").value;
+ renderShop();
+}
+document.getElementById("productForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const name=document.getElementById("newName").value.trim();
+ const price=Number(document.getElementById("newPrice").value);
+ const category=document.getElementById("newCategory").value;
+ const image=document.getElementById("newImage").value.trim();
+ if(!name||!Number.isFinite(price)||price<=0||!category)return;
+ products.unshift({id:Date.now(),name,price,category,image});
+ save();e.target.reset();renderAll();notify("محصول اضافه شد.");
+});
+document.getElementById("accountForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const account={
+  name:document.getElementById("userName").value.trim(),
+  email:document.getElementById("userEmail").value.trim(),
+  phone:document.getElementById("userPhone").value.trim()
+ };
+ localStorage.setItem("mahgol_demo_account",JSON.stringify(account));
+ document.getElementById("accountStatus").textContent="اطلاعات در همین مرورگر ذخیره شد.";
+});
+document.getElementById("chatForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const input=document.getElementById("chatInput");
+ const value=input.value.trim();
+ if(!value)return;
+ const msg=document.createElement("div");
+ msg.className="message mine";
+ msg.textContent=value;
+ document.getElementById("messages").appendChild(msg);
+ input.value="";
+ document.getElementById("messages").scrollTop=999999;
+});
+renderAll();
+</script>
+</body>
+</html>
